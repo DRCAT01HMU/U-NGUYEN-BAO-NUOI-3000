@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm U Nguyên Bào Nuôi - TEAMDRCAT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .watermark {
+            position: fixed;
+            bottom: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 6rem;
+            color: rgba(15, 118, 110, 0.08);
+            font-weight: 700;
+            pointer-events: none;
+            z-index: -1;
+            white-space: nowrap;
+        }
+        .quiz-option:hover {
+            background-color: #e0f2f1;
+        }
+        .quiz-option input:checked + label {
+            background-color: #b2dfdb;
+            border-color: #00796b;
+            color: #004d40;
+        }
+        .correct-answer {
+            background-color: #c8e6c9 !important; /* Green for correct */
+            border-left: 5px solid #4caf50;
+        }
+        .incorrect-answer {
+            background-color: #ffcdd2 !important; /* Red for incorrect */
+            border-left: 5px solid #f44336;
+        }
+        .user-choice-marker::before {
+            content: '➔';
+            margin-right: 8px;
+            color: #0d47a1;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="watermark">TEAMDRCAT</div>
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-teal-700 flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-600"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                ÔN TẬP CÙNG TEAMDRCAT
+            </h1>
+            <p class="text-slate-500 mt-2">Trắc nghiệm kiến thức: U Nguyên Bào Nuôi</p>
+        </header>
+
+        <main id="quiz-container" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg space-y-8">
+            <!-- Questions will be inserted here by JavaScript -->
+        </main>
+
+        <div id="results-container" class="hidden bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+             <!-- Results will be inserted here -->
+        </div>
+
+        <footer class="mt-8 text-center">
+            <button id="submit-btn" class="bg-teal-600 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-300 transition-all duration-300 shadow-md hover:shadow-lg text-lg">
+                Nộp bài
+            </button>
+            <button id="redo-btn" class="hidden bg-indigo-600 text-white font-bold py-3 px-8 rounded-full hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 transition-all duration-300 shadow-md hover:shadow-lg text-lg">
+                Làm lại
+            </button>
+            <p class="mt-12 text-sm text-slate-600 font-semibold tracking-wider">
+                DỮ LIỆU ĐƯỢC BIÊN SOẠN VÀ TỔNG HỢP BỞI TEAMDRCAT
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const quizData = [
+                {
+                    question: "Hướng điều trị cho ung thư tế bào nuôi là:",
+                    options: ["Hóa trị", "Phẫu thuật", "Xạ trị", "Nội tiết"],
+                    correct: "Hóa trị",
+                    explanation: "Ung thư nguyên bào nuôi là một trong số ít các loại ung thư dạng đặc có thể chữa khỏi bằng hóa trị liệu ngay cả khi đã có di căn xa. Tế bào nuôi có nguồn gốc từ thai, là một mô 'bán dị hợp' (nửa từ mẹ, nửa từ bố) nên hệ miễn dịch của mẹ không dung nạp hoàn toàn, làm cho khối u rất nhạy với hóa chất."
+                },
+                {
+                    question: "Điều nào sau đây không đúng khi nói về ung thư nguyên bào nuôi:",
+                    options: ["Gây tử vong cao vì di căn đến phổi, gan, não", "Là một bệnh có thể gặp ở mọi lứa tuổi", "Có thể xảy ra sau thai trứng, sẩy thai, sinh thường", "Đa số rất nhạy với hóa trị"],
+                    correct: "Là một bệnh có thể gặp ở mọi lứa tuổi",
+                    explanation: "Ung thư nguyên bào nuôi là bệnh lý ác tính của các tế bào nuôi có nguồn gốc từ thai nghén. Do đó, bệnh chỉ xảy ra ở phụ nữ trong độ tuổi sinh sản và có liên quan đến một lần mang thai trước đó."
+                },
+                {
+                    question: "Phương pháp trị liệu nào không thích hợp đối với ung thư nguyên bào nuôi là:",
+                    options: ["Hóa trị", "Xạ trị", "Phẫu thuật", "Nạo buồng tử cung"],
+                    correct: "Nạo buồng tử cung",
+                    explanation: "Nạo buồng tử cung trong trường hợp ung thư nguyên bào nuôi có nguy cơ rất cao gây thủng tử cung do khối u đã xâm lấn sâu vào lớp cơ. Thủ thuật này còn có thể làm các tế bào ung thư đi vào tuần hoàn máu, thúc đẩy quá trình di căn."
+                },
+                {
+                    question: "Liều Actinomycine D điều trị ung thư nguyên bào nuôi là:",
+                    options: ["0.7 mcg / kg / ngày x 05 ngày / đợt", "0.5 mcg / kg / ngày x 05 ngày / đợt", "0.3 mcg / kg / ngày x 05 ngày / đợt", "0.1 mcg / kg / ngày x 05 ngày / đợt"],
+                    correct: "0.7 mcg / kg / ngày x 05 ngày / đợt",
+                    explanation: "Đây là liều chuẩn của Actinomycine D trong phác đồ đơn hóa trị cho bệnh lý nguyên bào nuôi nguy cơ thấp, đặc biệt là khi kháng với Methotrexate. Liều lượng chính xác rất quan trọng để đảm bảo hiệu quả và kiểm soát độc tính."
+                },
+                {
+                    question: "Nang hoàng tuyến là loại u nang:",
+                    options: ["Thực thể", "Cơ năng", "U hỗn hợp", "U bì"],
+                    correct: "Cơ năng",
+                    explanation: "Trong bệnh lý nguyên bào nuôi, nồng độ hCG tăng rất cao. HCG có cấu trúc tương tự LH, gây kích thích quá mức các nang noãn ở buồng trứng, tạo thành các nang hoàng tuyến. Đây là u nang cơ năng và sẽ tự thoái triển khi nồng độ hCG trở về bình thường sau điều trị."
+                },
+                {
+                    question: "Đặc điểm của ung thư nguyên bào nuôi là:",
+                    options: ["Gây xuyên thủng tử cung", "Gây xuất huyết nội", "Di căn xa", "Ít nhạy với hóa chất"],
+                    correct: "Di căn xa",
+                    explanation: "Đặc tính nổi bật của ung thư nguyên bào nuôi (choriocarcinoma) là khả năng xâm nhập mạnh vào mạch máu và di căn sớm theo đường máu đến các cơ quan xa như phổi (thường gặp nhất), âm đạo, não, gan, thận."
+                },
+                {
+                    question: "Phương pháp cận lâm sàng thường sử dụng để theo dõi sau từng đợt dùng hoá chất là:",
+                    options: ["Siêu âm", "Định luợng Protein niệu (g/l)", "Công thức máu", "Điện tâm đồ", "Chiếu tim phổi"],
+                    correct: "Công thức máu",
+                    explanation: "Hầu hết các hóa chất điều trị ung thư đều có độc tính trên tủy xương, gây ức chế sản sinh các dòng tế bào máu. Do đó, việc theo dõi công thức máu (bạch cầu, hồng cầu, tiểu cầu) là cực kỳ quan trọng để phát hiện và xử trí kịp thời tình trạng suy tủy."
+                },
+                {
+                    question: "Hoá chất điều trị ung thư nguyên bào nuôi có tác dụng tốt nhưng độc tính cao là:",
+                    options: ["Methotrexate", "Actinomixin D", "Vinblastine", "6.M.P", "Clorambucil"],
+                    correct: "Actinomixin D",
+                    explanation: "Actinomixin D (Actinomycin D) là một hóa chất rất hiệu quả, thường được dùng khi Methotrexate thất bại ở nhóm nguy cơ thấp. Tuy nhiên, nó có độc tính cao hơn, đặc biệt là trên đường tiêu hóa và gây suy tủy nặng hơn."
+                },
+                {
+                    question: "Triệu chứng sớm hay gặp nhất của ung thư nguyên bào nuôi là:",
+                    options: ["Nhiễm khuẩn.", "Phù phổi cấp.", "Nhức đầu.", "Ra huyết âm đạo dai dẳng.", "Suy gan."],
+                    correct: "Ra huyết âm đạo dai dẳng.",
+                    explanation: "Bất kỳ tình trạng ra huyết âm đạo bất thường, kéo dài sau một lần thai nghén (sẩy thai, nạo hút thai, sinh thường) mà không đáp ứng với các điều trị thông thường đều phải được nghĩ đến bệnh lý nguyên bào nuôi và cần định lượng nồng độ hCG."
+                },
+                {
+                    question: "Ung thư nguyên bào nuôi có thể xuất hiện trong những trường hợp thai nghén sau đây:",
+                    options: ["Chửa trứng.", "Sẩy thai thường.", "Chửa ngoài tử cung.", "Đẻ thường.", "Tất cả các câu trên đều đúng."],
+                    correct: "Tất cả các câu trên đều đúng.",
+                    explanation: "Bệnh có thể xảy ra sau bất kỳ loại hình thai nghén nào. Tuy nhiên, nguy cơ cao nhất là sau chửa trứng toàn phần (khoảng 15-20%), tiếp theo là chửa trứng bán phần, sẩy thai, thai ngoài tử cung và thấp nhất là sau một thai kỳ đủ tháng bình thường."
+                },
+                {
+                    question: "Vị trí di căn phổ biến của ung thư nguyên bào nuôi theo thực tế ở Việt Nam:",
+                    options: ["Phổi.", "Não.", "Âm đạo.", "Gan.", "Buồng trứng."],
+                    correct: "Phổi.",
+                    explanation: "Các tế bào ung thư từ tử cung theo đường tĩnh mạch đi về tim và được bơm lên phổi đầu tiên. Do đó, phổi là cơ quan di căn thường gặp nhất, biểu hiện qua các triệu chứng như ho, khó thở, ho ra máu và hình ảnh X-quang 'thả bóng bay'."
+                },
+                {
+                    question: "Xét nghiệm cận lâm sàng nào sau đây không thật sự cần thiết trong chẩn đoán ban đầu:",
+                    options: ["Điện tâm đồ.", "Men gan.", "Công thức máu.", "Đếm lượng tiểu cầu.", "Creatinin máu."],
+                    correct: "Điện tâm đồ.",
+                    explanation: "Các xét nghiệm men gan, chức năng thận (creatinin), công thức máu là các đánh giá cơ bản bắt buộc trước khi bắt đầu hóa trị để đảm bảo bệnh nhân đủ điều kiện điều trị. Điện tâm đồ chỉ cần thiết khi bệnh nhân có tiền sử bệnh tim hoặc dùng các thuốc có độc tính trên tim."
+                },
+                {
+                    question: "U nguyên bào nuôi (bệnh lý nguyên bào nuôi) gồm các loại như sau:",
+                    options: ["Chửa trứng toàn phần.", "Chửa trứng bán phần và chửa trứng toàn phần.", "Chửa trứng xâm nhập.", "Ung thư nguyên bào nuôi.", "Chửa trứng xâm nhập và ung thư nguyên bào nuôi."],
+                    correct: "Chửa trứng xâm nhập và ung thư nguyên bào nuôi.",
+                    explanation: "Bệnh lý nguyên bào nuôi (Gestational Trophoblastic Neoplasia - GTN) là một nhóm các khối u ác tính liên quan đến thai nghén, bao gồm chửa trứng xâm nhập và ung thư nguyên bào nuôi (choriocarcinoma). Chửa trứng toàn phần và bán phần là những tổn thương tiền ác tính."
+                },
+                {
+                    question: "Trong các bệnh lý sau, bệnh nào ác tính:",
+                    options: ["Chửa trứng toàn phần.", "Chửa trứng bán phần.", "Chửa trứng thoái triển", "Chửa trứng xâm nhập.", "Choriocarcinoma."],
+                    correct: "Choriocarcinoma.",
+                    explanation: "Choriocarcinoma (ung thư nguyên bào nuôi) là dạng mô học ác tính nhất, đặc trưng bởi sự tăng sinh của các đơn bào nuôi và hợp bào nuôi ác tính, không có cấu trúc gai nhau, xâm lấn mạnh vào mạch máu và cơ tử cung."
+                },
+                {
+                    question: "Ung thư nguyên bào nuôi đánh giá có đáp ứng với điều trị hóa chất khi:",
+                    options: ["hCG giảm > 1 log.", "hCG giảm > 2 log.", "hCG giảm > 3 log.", "hCG giảm > 4 log.", "hCG giảm > 5 log."],
+                    correct: "hCG giảm > 1 log.",
+                    explanation: "Nồng độ hCG là một chất chỉ điểm khối u cực kỳ nhạy. Việc nồng độ hCG giảm hơn 1 logarit (tức là giảm đi hơn 90% so với giá trị ban đầu) sau một chu kỳ điều trị là dấu hiệu cho thấy khối u đáp ứng tốt với hóa chất."
+                },
+                 {
+                    question: "Một trong các triệu chứng lâm sàng của ung thư nguyên bào nuôi là:",
+                    options: ["Ra huyết âm đạo kéo dài", "Tử cung nhỏ lại nhanh chóng", "Không có nhân di căn ở âm đạo", "Toàn thân không thiếu máu"],
+                    correct: "Ra huyết âm đạo kéo dài",
+                    explanation: "Ra huyết âm đạo kéo dài là triệu chứng chính. Do mất máu rỉ rả, bệnh nhân thường có biểu hiện thiếu máu. Khối u phát triển làm tử cung to ra, không co hồi tốt. Di căn âm đạo cũng là một triệu chứng thường gặp."
+                },
+                {
+                    question: "Đặc điểm nào sau đây SAI khi nói về thai trứng xâm lấn:",
+                    options: ["Gây xuất huyết nội", "Di căn xa", "Xuyên thủng tử cung", "Ít nhạy với hóa chất"],
+                    correct: "Di căn xa",
+                    explanation: "Thai trứng xâm lấn được đặc trưng bởi sự xâm nhập của các gai nhau vào lớp cơ tử cung. Bệnh có thể gây thủng tử cung, xuất huyết nội nhưng rất hiếm khi di căn xa. Đặc điểm di căn xa là của ung thư nguyên bào nuôi (choriocarcinoma)."
+                },
+                {
+                    question: "Thời điểm nguy hiểm nhất khi xuất hiện ung thư nguyên bào nuôi là:",
+                    options: ["Xuất hiện ngay sau khi nạo thai trứng 15-20 ngày", "Sau nạo thai trứng 1-2 năm", "Khi đang mang thai trứng", "Sau nạo thai trứng 1 tháng", "Sau nạo thai trứng 5 năm"],
+                    correct: "Khi đang mang thai trứng",
+                    explanation: "Ung thư nguyên bào nuôi xuất hiện đồng thời khi đang có thai trứng (choriocarcinoma nguyên phát) có tiên lượng rất xấu vì thường được chẩn đoán muộn, khối u lớn, nồng độ hCG rất cao và nguy cơ di căn xa ngay từ đầu."
+                },
+                {
+                    question: "Xét nghiệm cận lâm sàng không thật sự cần thiết cho việc theo dõi điều trị ung thư nguyên bào nuôi bằng Methotrexate là:",
+                    options: ["Siêu âm", "Men gan.", "Công thức máu", "Creatinin máu.", "Fibrinogen"],
+                    correct: "Fibrinogen",
+                    explanation: "Methotrexate được chuyển hóa qua gan và thải trừ qua thận, đồng thời có độc tính trên tủy xương. Vì vậy, theo dõi men gan, creatinin máu và công thức máu là bắt buộc. Fibrinogen là một yếu tố đông máu, không liên quan trực tiếp đến độc tính của Methotrexate."
+                },
+                {
+                    question: "Trong theo dõi sau nạo thai trứng, yếu tố nào sau đây quan trọng nhất để đánh giá tiên lượng bệnh nhân:",
+                    options: ["Diễn biến nồng độ hCG.", "Hình ảnh mô học của thai trứng.", "Nồng độ pregnandiol.", "Nồng độ estriol.", "Sự co hồi của tử cung trên lâm sàng."],
+                    correct: "Diễn biến nồng độ hCG.",
+                    explanation: "Động học của nồng độ hCG sau nạo thai trứng là yếu tố tiên quyết. Nếu hCG giảm đều đặn và trở về âm tính, tiên lượng tốt. Nếu hCG đi ngang, tăng lên, hoặc âm tính rồi dương tính trở lại, đó là dấu hiệu của bệnh lý nguyên bào nuôi và cần can thiệp ngay."
+                },
+                {
+                    question: "Tất cả những câu sau đây nói về sự khác biệt giữa chửa trứng xâm nhập(CTXN) và ung thư nguyên bào nuôi (UTNBN) đều đúng, NGOẠI TRỪ:",
+                    options: ["UTNBN có di căn xa, CTXN không có di căn xa.", "UTNBN ít xuyên thủng cơ tử cung, CTXN chủ yếu xuyên thủng cơ tử cung.", "UTNBN thường gây chảy máu trong, CTXN ít gây chảy máu trong.", "UTNBN nhạy cảm với hoá chất, CTXN ít nhạy cảm với hoá chất.", "UTNBN có thể xuất hiện sau thai trứng hoặc thai thường, CTXN chỉ xuất hiện sau thai trứng."],
+                    correct: "UTNBN nhạy cảm với hoá chất, CTXN ít nhạy cảm với hoá chất.",
+                    explanation: "Cả chửa trứng xâm nhập và ung thư nguyên bào nuôi đều là các bệnh lý ác tính của tế bào nuôi và có đặc điểm chung là rất nhạy cảm với hóa trị liệu. Đây không phải là điểm khác biệt giữa hai bệnh này."
+                },
+                {
+                    question: "Phương pháp nào sau đây có giá trị nhất để chẩn đoán chửa trứng xâm nhập:",
+                    options: ["Theo dõi lâm sàng sau hút nạo thai trứng.", "Nạo hút buồng tử cung.", "Định lượng hCG.", "Phóng xạ đồ tử cung.", "Kết quả xét nghiệm giải phẫu bệnh lý ."],
+                    correct: "Kết quả xét nghiệm giải phẫu bệnh lý .",
+                    explanation: "Tiêu chuẩn vàng để chẩn đoán xác định mọi loại ung thư là kết quả giải phẫu bệnh, cho thấy hình ảnh các tế bào ác tính xâm nhập vào mô. Tuy nhiên, trên lâm sàng, chẩn đoán GTN thường dựa vào diễn biến hCG vì sinh thiết có thể gây chảy máu và di căn."
+                },
+                {
+                    question: "Điều trị bảo tồn cho bệnh nhân ung thư nguyên bào nuôi là điều trị bằng:",
+                    options: ["Hoá chất.", "Phẫu thuật.", "Tia xạ.", "Thuốc tránh thai.", "Miễn dịch."],
+                    correct: "Hoá chất.",
+                    explanation: "Điều trị bảo tồn có nghĩa là bảo tồn khả năng sinh sản cho bệnh nhân. Do ung thư nguyên bào nuôi rất nhạy với hóa chất, phương pháp này giúp tiêu diệt tế bào ung thư mà không cần cắt bỏ tử cung, giúp phụ nữ trẻ vẫn có thể mang thai sau khi điều trị khỏi."
+                },
+                {
+                    question: "Liều lượng Methotrexate trong điều trị ung thư nguyên bào nuôi là:",
+                    options: ["0,1mg/ kg/ ngày.", "0,5mg/ kg/ ngày.", "3mg/ kg/ ngày.", "5mg/ kg/ ngày.", "10mg/ kg/ ngày."],
+                    correct: "0,1mg/ kg/ ngày.",
+                    explanation: "0.1mg/kg/ngày là một liều được đề cập trong tài liệu, tuy nhiên các phác đồ hiện đại thường sử dụng liều cao hơn (ví dụ 0.4mg/kg/ngày) kết hợp với Folinic acid (cứu Folic) để tăng hiệu quả và giảm độc tính."
+                },
+                {
+                    question: "Tác dụng phụ của Methotrexate là:",
+                    options: ["Loét niêm mạc đường tiêu hoá.", "Rụng tóc.", "Suy tuỷ.", "Độc cho tế bào gan.", "Tất cả các câu trên đều đúng."],
+                    correct: "Tất cả các câu trên đều đúng.",
+                    explanation: "Methotrexate là một chất kháng acid folic, ảnh hưởng đến các tế bào phân chia nhanh. Do đó, nó gây ra các tác dụng phụ điển hình như viêm loét niêm mạc miệng, ruột; ức chế tủy xương gây thiếu máu, giảm bạch cầu, tiểu cầu; và có thể gây tăng men gan."
+                },
+                {
+                    question: "Tiêu chuẩn khỏi bệnh của u nguyên bào là:",
+                    options: ["Ba lần xét nghiệm hCG hàng tuần liên tiếp âm tính.", "Hai lần xét nghiệm  hCG hàng tuần liên tiếp âm tính.", "Một lần xét nghiệm hCG âm tính.", "Ba lần xét nghiệm hCG hàng tuần liên tiếp: nồng độ giảm dần.", "Hai lần xét nghiệm hàng tuần liên tiếp: nồng độ giảm dần."],
+                    correct: "Ba lần xét nghiệm hCG hàng tuần liên tiếp âm tính.",
+                    explanation: "Bệnh được xem là lui bệnh hoàn toàn (khỏi bệnh) khi nồng độ hCG trong máu trở về mức bình thường (< 5 mIU/mL) và duy trì ở mức này trong 3 lần xét nghiệm liên tiếp, mỗi lần cách nhau 1 tuần."
+                },
+                {
+                    question: "Ung thư nguyên bào nuôi không có di căn ở phụ nữ trẻ chưa có con, được theo dõi điều trị như sau:",
+                    options: ["Điều trị một loại hoá chất đơn thuần.", "Điều trị kết hợp nhiều loại hoá chất.", "Chỉ cần cắt tử cung đơn thuần không cần điều trị hoá chất.", "Tia xạ.", "Điều trị hoá chất cho đến khi hCG âm tính."],
+                    correct: "Điều trị hoá chất cho đến khi hCG âm tính.",
+                    explanation: "Mục tiêu chính của điều trị là đưa nồng độ hCG về âm tính và sau đó điều trị củng cố thêm 1-2 chu kỳ. Sau đó, bệnh nhân cần được theo dõi hCG định kỳ trong ít nhất 1 năm để phát hiện sớm tái phát."
+                },
+                {
+                    question: "Ung thư nguyên bào nuôi có tiên lượng xấu nhất khi:",
+                    options: ["Nồng độ hCG huyết thanh > 40.000 mIU/ml.", "Có di căn âm đạo.", "Có di căn não.", "Trước đó chưa điều trị hoá chất.", "Nồng độ hCG nước tiểu 24 < 100.000 IU."],
+                    correct: "Có di căn não.",
+                    explanation: "Di căn não là yếu tố tiên lượng nặng nhất. Hàng rào máu não ngăn cản nhiều loại hóa chất thâm nhập vào mô não, làm cho việc điều trị trở nên khó khăn. Bệnh nhân có di căn não cần được hóa trị toàn thân kết hợp với xạ trị não hoặc hóa chất nội tủy sống."
+                },
+                {
+                    question: "Sau hút nạo thai trứng 8 tuần, bệnh nhân vẫn còn ra huyết âm đạo kéo dài, khám thấy có một khối u tròn tím gồ lên ở thành trước âm đạo ngay dưới lỗ tiểu, tử cung to. Chẩn đoán được nghĩ đến là:",
+                    options: ["Bệnh nguyên bào nuôi không phân giai đoạn.", "Ung thư nguyên bào nuôi giai đoạn II.", "Ung thư nguyên bào nuôi giai đoạn III.", "Thai trứng xâm lấn cho di căn âm đạo.", "Khối u nguyên bào nuôi nơi nhau bám."],
+                    correct: "Ung thư nguyên bào nuôi giai đoạn II.",
+                    explanation: "Theo hệ thống phân giai đoạn FIGO, khi bệnh đã lan ra ngoài tử cung nhưng vẫn còn giới hạn ở đường sinh dục (như di căn đến âm đạo hoặc dây chằng rộng), bệnh được xếp vào giai đoạn II."
+                },
+                {
+                    question: "Theo hệ thống tính điểm của WHO, ung thư nguyên bào nuôi có nguy cơ cao khi:",
+                    options: ["Tổng số điểm < 4 điểm.", "Tổng số điểm 4-6 điểm.", "Tổng số điểm ≥ 7 điểm.", "Tổng số điểm > 8 điểm."],
+                    correct: "Tổng số điểm ≥ 7 điểm.",
+                    explanation: "Theo hệ thống tính điểm của WHO/FIGO 2000, tổng điểm ≤ 6 được phân loại là nguy cơ thấp (thường đáp ứng với đơn hóa trị), trong khi tổng điểm ≥ 7 được phân loại là nhóm nguy cơ cao và cần phác đồ đa hóa chất mạnh hơn."
+                },
+                {
+                    question: "Ung thư nguyên bào nuôi đánh giá có đáp ứng với điều trị hoá chất cần khoảng thời gian là:",
+                    options: ["Sau 1 tuần.", "Sau 2 tuần.", "Sau 3 tuần.", "Sau 4 tuần.", "Sau 5 tuần."],
+                    correct: "Sau 2 tuần.",
+                    explanation: "Việc đánh giá đáp ứng ban đầu thường được thực hiện sau mỗi chu kỳ điều trị (thường kéo dài 1-2 tuần) bằng cách so sánh nồng độ hCG trước và sau điều trị. Một chu kỳ điển hình là 5 ngày dùng thuốc và sau đó là giai đoạn nghỉ."
+                },
+                {
+                    question: "Ung thư nguyên bào nuôi khi điều trị thất bại với MTX-FA nên chuyển qua điều trị với:",
+                    options: ["EMA.", "MAC.", "EMA-CO.", "Actinomycin D.", "PCE."],
+                    correct: "Actinomycin D.",
+                    explanation: "Đối với bệnh nhân thuộc nhóm nguy cơ thấp nhưng không đáp ứng hoặc kháng với phác đồ Methotrexate (MTX-FA), lựa chọn hàng thứ hai là chuyển sang đơn hóa trị với Actinomycin D. Các phác đồ đa hóa chất như EMA-CO dành cho nhóm nguy cơ cao."
+                },
+                {
+                    question: "Nguyên tắc điều trị ung thư nguyên bào nuôi nào sau đây không đúng:",
+                    options: ["Cắt TC hoàn toàn + 2 phần phụ đối với phụ nữ lớn tuổi đủ con", "Cắt TC hoàn toàn + 2 phần phụ đối với phụ nữ trẻ tuổi chưa đủ con", "Hóa chất + bóc nhân xơ", "Đa hóa chất"],
+                    correct: "Cắt TC hoàn toàn + 2 phần phụ đối với phụ nữ trẻ tuổi chưa đủ con",
+                    explanation: "Ưu tiên hàng đầu cho phụ nữ trẻ, chưa đủ con là điều trị bảo tồn tử cung bằng hóa chất. Phẫu thuật cắt tử cung chỉ được xem xét khi hóa trị thất bại, có biến chứng chảy máu không kiểm soát, hoặc bệnh nhân đã lớn tuổi và đủ con."
+                },
+                {
+                    question: "Ung thư nguyên bào nuôi giai đoạn II A nghĩa là:",
+                    options: ["Ung thư tại tử cung không có yếu tố nguy cơ.", "Ung thư lan ra vách chậu có một yếu tố nguy cơ.", "Ung thư lan xuống âm đạo không có yếu tố nguy cơ.", "Ung thư lan ra dây chằng rộng có một yếu tố nguy cơ.", "Ung thư lan xuống âm đạo có hai yếu tố nguy cơ."],
+                    correct: "Ung thư lan xuống âm đạo không có yếu tố nguy cơ.",
+                    explanation: "Theo FIGO, Giai đoạn II là khi ung thư đã lan ra ngoài tử cung nhưng giới hạn ở đường sinh dục (âm đạo, dây chằng rộng). Hậu tố 'A' trong một số hệ thống cũ chỉ nhóm không có yếu tố nguy cơ. Câu này kết hợp cả hai yếu tố: vị trí (âm đạo - GĐ II) và không có nguy cơ."
+                },
+                {
+                    question: "Điều trị ung thư nguyên bào nuôi giai đoạn II nguy cơ thấp theo phác đồ sau:",
+                    options: ["MTX-FA.", "MAC.", "EMA-CO.", "EMA.", "PEC."],
+                    correct: "MTX-FA.",
+                    explanation: "Bệnh nhân có điểm nguy cơ thấp (≤ 6) theo WHO, bất kể giai đoạn, đều được điều trị bước đầu bằng phác đồ đơn hóa trị. MTX-FA (Methotrexate kết hợp Folinic acid) là phác đồ được lựa chọn đầu tay phổ biến nhất."
+                },
+                {
+                    question: "Yếu tố nguy cơ trong ung thư nguyên bào nuôi, thời gian từ lần thai cuối đến khi chẩn đoán được xem là có nguy cơ khi:",
+                    options: ["Thời gian tiềm ẩn trên 2 tháng.", "Thời gian tiềm ẩn trên 3 tháng.", "Thời gian tiềm ẩn trên 4 tháng.", "Thời gian tiềm ẩn trên 6 tháng."],
+                    correct: "Thời gian tiềm ẩn trên 6 tháng.",
+                    explanation: "Khoảng thời gian từ khi kết thúc lần thai nghén trước đó đến khi chẩn đoán bệnh càng dài, tiên lượng càng xấu do khối u có thời gian phát triển và trở nên kháng thuốc. Mốc thời gian trên 4 tháng bắt đầu được tính điểm nguy cơ, và trên 6 tháng là yếu tố nguy cơ rõ ràng."
+                },
+                {
+                    question: "Bệnh nhân ho ra máu và đau ngực, X quang phổi có hình ảnh 'thả bóng bay'. Chẩn đoán giai đoạn là:",
+                    options: ["Ung thư nguyên bào nuôi giai đoạn IIA.", "Ung thư nguyên bào nuôi giai đoạn II B.", "Ung thư nguyên bào nuôi giai đoạn IIIA.", "Ung thư nguyên bào nuôi giai đoạn IIIB.", "Ung thư nguyên bào nuôi giai đoạn IVA."],
+                    correct: "Ung thư nguyên bào nuôi giai đoạn IIIB.",
+                    explanation: "Các triệu chứng hô hấp và hình ảnh 'thả bóng bay' (nhiều nốt mờ tròn rải rác) trên X-quang là điển hình của di căn phổi, tương ứng với giai đoạn III. Hậu tố 'B' trong một số hệ thống cũ chỉ nhóm có yếu tố nguy cơ (ví dụ hCG cao, thời gian tiềm ẩn dài...)."
+                },
+                {
+                    question: "Điểm số nguy cơ của ung thư nguyên bào nuôi theo WHO dựa vào các yếu tố nào sau đây là đầy đủ nhất:",
+                    options: ["Tuổi, thai kỳ trước, thời gian tiềm ẩn, hCG, kích thước u, vị trí di căn, số lượng di căn, và hóa trị trước đó.", "Tuổi, nhóm máu, hCG, kích thước u, vị trí di căn, số lần sinh con, và hóa trị trước đó.", "Tuổi, thời gian tiềm ẩn, hCG, cân nặng, vị trí di căn, và tiền sử gia đình.", "Loại thai kỳ, hCG, kích thước u, vị trí di căn, số lượng di căn, và nhóm máu."],
+                    correct: "Tuổi, thai kỳ trước, thời gian tiềm ẩn, hCG, kích thước u, vị trí di căn, số lượng di căn, và hóa trị trước đó.",
+                    explanation: "Hệ thống tính điểm của WHO/FIGO 2000 dựa trên 8 yếu tố tiên lượng: Tuổi, loại thai kỳ trước, khoảng thời gian từ lần thai cuối, nồng độ hCG ban đầu, kích thước u lớn nhất, vị trí di căn, số lượng di căn, và hóa trị thất bại trước đó. Nhóm máu không còn được sử dụng trong hệ thống tính điểm này."
+                }
+            ];
+
+            const quizContainer = document.getElementById('quiz-container');
+            const resultsContainer = document.getElementById('results-container');
+            const submitBtn = document.getElementById('submit-btn');
+            const redoBtn = document.getElementById('redo-btn');
+
+            let shuffledQuestions = [];
+
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+            function loadQuiz() {
+                shuffledQuestions = [...quizData];
+                shuffleArray(shuffledQuestions);
+                quizContainer.innerHTML = '';
+                resultsContainer.innerHTML = '';
+                resultsContainer.classList.add('hidden');
+                quizContainer.classList.remove('hidden');
+                submitBtn.classList.remove('hidden');
+                redoBtn.classList.add('hidden');
+
+                shuffledQuestions.forEach((q, index) => {
+                    const questionElement = document.createElement('div');
+                    questionElement.classList.add('question-block', 'border-t', 'border-slate-200', 'pt-6');
+                    if(index === 0) questionElement.classList.remove('border-t', 'pt-6');
+
+                    const questionTitle = document.createElement('h3');
+                    questionTitle.classList.add('text-lg', 'font-semibold', 'mb-4', 'text-slate-800');
+                    questionTitle.innerHTML = `<span class="text-teal-600 font-bold mr-2">Câu ${index + 1}:</span> ${q.question}`;
+                    questionElement.appendChild(questionTitle);
+
+                    const optionsContainer = document.createElement('div');
+                    optionsContainer.classList.add('space-y-3');
+                    q.options.forEach(option => {
+                        const optionId = `q${index}_${option.replace(/[^a-zA-Z0-9]/g, '')}`;
+                        const optionDiv = document.createElement('div');
+                        optionDiv.classList.add('quiz-option');
+
+                        const radioInput = document.createElement('input');
+                        radioInput.type = 'radio';
+                        radioInput.name = `question${index}`;
+                        radioInput.value = option;
+                        radioInput.id = optionId;
+                        radioInput.className = "sr-only";
+
+                        const label = document.createElement('label');
+                        label.htmlFor = optionId;
+                        label.textContent = option;
+                        label.className = "block w-full p-4 border-2 border-slate-200 rounded-lg cursor-pointer transition-colors duration-200";
+
+                        optionDiv.appendChild(radioInput);
+                        optionDiv.appendChild(label);
+                        optionsContainer.appendChild(optionDiv);
+                    });
+                    questionElement.appendChild(optionsContainer);
+                    quizContainer.appendChild(questionElement);
+                });
+            }
+
+            function showResults() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                let score = 0;
+                
+                resultsContainer.innerHTML = ''; // Clear previous results
+                quizContainer.classList.add('hidden');
+                resultsContainer.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+                redoBtn.classList.remove('hidden');
+
+                shuffledQuestions.forEach((q, index) => {
+                    const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                    if (selectedOption && selectedOption.value === q.correct) {
+                        score++;
+                    }
+                });
+
+                const scoreHeader = document.createElement('div');
+                scoreHeader.innerHTML = `
+                    <h2 class="text-3xl font-bold text-center text-teal-700">Hoàn thành!</h2>
+                    <p class="text-xl text-center mt-3 mb-8 text-slate-600">
+                        Bạn đã trả lời đúng <span class="font-bold text-2xl text-teal-600">${score}</span> trên <span class="font-bold text-2xl text-teal-600">${shuffledQuestions.length}</span> câu.
+                    </p>
+                `;
+                resultsContainer.appendChild(scoreHeader);
+
+
+                shuffledQuestions.forEach((q, index) => {
+                    const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                    
+                    const resultElement = document.createElement('div');
+                    resultElement.className = 'result-block border-t border-slate-200 py-6';
+                    
+                    resultElement.innerHTML = `<h3 class="text-lg font-semibold mb-4 text-slate-800"><span class="text-indigo-600 font-bold mr-2">Câu ${index + 1}:</span> ${q.question}</h3>`;
+
+                    const optionsList = document.createElement('ul');
+                    optionsList.className = 'space-y-3';
+                    
+                    q.options.forEach(option => {
+                        const li = document.createElement('li');
+                        li.textContent = option;
+                        li.className = 'p-3 border border-slate-200 rounded-md';
+
+                        if (option === q.correct) {
+                            li.classList.add('correct-answer');
+                        }
+                        
+                        if (selectedOption && selectedOption.value === option) {
+                           li.classList.add('user-choice-marker');
+                           if(option !== q.correct){
+                                li.classList.add('incorrect-answer');
+                           }
+                        }
+                        optionsList.appendChild(li);
+                    });
+                    
+                    resultElement.appendChild(optionsList);
+
+                    const explanationDiv = document.createElement('div');
+                    explanationDiv.className = 'mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-blue-800';
+                    explanationDiv.innerHTML = `<strong class="font-semibold">Giải thích:</strong> ${q.explanation}`;
+
+                    resultElement.appendChild(explanationDiv);
+                    resultsContainer.appendChild(resultElement);
+                });
+            }
+
+            submitBtn.addEventListener('click', showResults);
+            redoBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                loadQuiz();
+            });
+
+            // Initial load
+            loadQuiz();
+        });
+    </script>
+
+</body>
+</html>
+
